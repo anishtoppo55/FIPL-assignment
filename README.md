@@ -115,6 +115,46 @@ python -m solution evaluate --gold tests/data/clarity_dev_tickets.json --out run
 
 Gold files use the same format as `data/tickets/practice_tickets.json`: a list of `{"input": ..., "gold": ...}`.
 
+## MCP server (optional extra)
+
+`python -m solution mcp` exposes the assistant as [Model Context Protocol](https://modelcontextprotocol.io/) tools over stdio, so an AI client such as Claude Desktop or an IDE agent can call it. It uses only the standard library and supports both the current stateless protocol (2026-07-28, with `server/discover`) and the older `initialize` handshake (2024-11-05 to 2025-11-25).
+
+| Tool | What it returns |
+|---|---|
+| `search_knowledge_base` | Top past tickets and module notes for a query (BM25 + exact error-code match), public fields only |
+| `get_source` | The public content of one source, e.g. `T-10001` or `MOD-FINANCE` |
+| `analyze_ticket` | The full assistant on one new ticket, as the configured viewer sees it, plus telemetry |
+
+**Access control.** The viewer is fixed by whoever starts the server, with the same flags as `view`. Tool arguments cannot set or change it: an unknown argument such as `role` is rejected. Results pass through the same `privacy.render_view` as the `view` command, and the knowledge-base tools never return developer-only text.
+
+```bash
+python -m solution mcp --role support                                        # default role
+python -m solution mcp --role developer --user dev_17 --assigned-to dev_17   # assigned developer
+```
+
+Try it without an MCP client (starts the server, does the handshake, calls the tools as a support agent and as the assigned developer):
+
+```bash
+python scripts/mcp_demo.py                  # uses Gemini if a key is set (2 requests)
+ANALYZER=rules python scripts/mcp_demo.py   # offline
+```
+
+Claude Desktop (`claude_desktop_config.json`); use absolute paths, the Python of your virtual environment, and the repository folder as `cwd` so `.env` and the index are found:
+
+```json
+{
+  "mcpServers": {
+    "erp-support-assistant": {
+      "command": "/path/to/repo/.venv/bin/python",
+      "args": ["-m", "solution", "mcp", "--role", "support"],
+      "cwd": "/path/to/repo"
+    }
+  }
+}
+```
+
+On Windows use `C:\\path\\to\\repo\\.venv\\Scripts\\python.exe`. If the index has not been built, the server builds it in memory at the first tool call. Logs go to stderr; stdout carries only JSON-RPC messages.
+
 ## Running without an API key
 
 ```bash
@@ -130,7 +170,7 @@ python -m pytest -q                                            # offline unit te
 python validation/validate_submission.py --submission submission/ --predictions predictions.jsonl
 ```
 
-The tests cover the metric definitions, every viewer role and injection case, the developer-text split, fabricated citations, invalid LLM replies, outages, timeouts and rate limits, malformed input, the leakage guard, and mocked batches of 100, 1,000 and 10,000 tickets. A guard in `tests/conftest.py` blocks network access.
+The tests cover the metric definitions, every viewer role and injection case, the developer-text split, fabricated citations, invalid LLM replies, outages, timeouts and rate limits, malformed input, the leakage guard, and mocked batches of 100, 1,000 and 10,000 tickets. A guard in `tests/conftest.py` blocks network access. `tests/test_mcp.py` covers the MCP server: both protocol eras, error handling, every viewer role, injection text and attempts to pass a role as a tool argument.
 
 ## Configuration
 
@@ -184,8 +224,10 @@ solution/
   schema.py           input/output checks using the official validator
   config.py           paths and .env loading
   embeddings.py       experiment only (docs/EXPERIMENTS.md 2.9), not in the pipeline
+  mcp_server.py       MCP server over stdio (optional extra): search, get_source, analyze_ticket
 scripts/
   summarize.py        one line per prediction, for checking output by eye
+  mcp_demo.py         drives the MCP server like a client would
   retrieval_eval.py   BM25 vs embeddings vs hybrid retrieval experiment
 examples/
   sample_tickets.jsonl   five made-up tickets for trying the system

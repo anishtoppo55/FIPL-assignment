@@ -95,6 +95,7 @@ For every incoming ERP support ticket it produces one JSON prediction (`data/sch
 | `solution/llm.py` | Stdlib REST clients for Gemini (default) and Groq (`LLM_PROVIDER=groq`, tested alternative). Hard per-ticket deadline, retries with backoff, request-rate limiter, Groq token-per-minute pacing, token usage and cost. |
 | `solution/metrics.py` | The five metrics exactly as `validation/VALIDATION.md` defines them, plus a nearest-rank percentile and a calibration table. |
 | `solution/schema.py` | Validates inputs and predictions with the official validator's own `validate` function. |
+| `solution/mcp_server.py`, `scripts/mcp_demo.py` | MCP server over stdio (optional extra). Tools: `search_knowledge_base`, `get_source`, `analyze_ticket`. The viewer role is fixed at server start; results go through `privacy.render_view`. Supports the 2026-07-28 protocol and the older `initialize` handshake. |
 | `solution/embeddings.py`, `scripts/retrieval_eval.py` | Embedding experiment, kept for reproducibility. Not used by the pipeline. |
 
 ## 4. Policies enforced in code
