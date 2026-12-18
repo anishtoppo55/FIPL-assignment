@@ -1,0 +1,28 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+index/
+runs/
+predictions.jsonl
+my_tickets.jsonl
+my_test.jsonl
+my_preds.jsonl
+predictions_rules.jsonl
+.agents/
+.worktrees/
+docs/ASSIGNMENT.md
+
+
+
+# Local tooling and test caches
+.vscode/
+.idea/
+.kiro/
+.pytest_cache/
+.fresh_clone/
+*.egg-info/
+.DS_Store
+
+# Assignment brief (kept locally, not published)
+docs/ASSIGNMENT.md
