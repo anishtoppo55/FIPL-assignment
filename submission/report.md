@@ -1,7 +1,7 @@
 ---
 candidate_name: "Anish Deep Toppo"
-github_repo: "https://github.com/anishtoppo55/FIPL-Winter-Assessment26-27.git"
-llm_models: [Google gemini-3.1-flash-lite, thinking minimal, for faster respones]                # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
+github_repo: "https://github.com/anishtoppo55/FIPL-assignment.git"
+llm_models: [Google gemini-3.1-flash-lite, thinking minimal]                # provider, model and purpose, e.g. ["OpenAI gpt-x (solutions)"]. Use ["none"] if no LLM is used.
 embedding_model: "None, increased latency without any improvement"           # e.g. "bge-small-en". Use "none" if none is used.
 retrieval: "BM25 + exact error-code bonus, top 6 tickets + top 2 note chunks"                 # one line, e.g. "BM25 + vector search, top 5"
 storage: [JSON index file (index/kb_index.json)]                   # e.g. ["LanceDB"] or ["JSON files"]
