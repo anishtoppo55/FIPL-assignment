@@ -190,14 +190,6 @@ def cmd_view(args) -> int:
     return 1
 
 
-def cmd_mcp(args) -> int:
-    from solution.mcp_server import MCPServer
-    for stream in (sys.stdin, sys.stdout):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", newline="\n" if stream is sys.stdout else None)
-    return MCPServer(args.role, args.user, args.assigned_to).serve()
-
-
 def main(argv=None) -> int:
     load_dotenv()
     p = argparse.ArgumentParser(prog="python -m solution", description="ERP support ticket assistant")
@@ -224,13 +216,6 @@ def main(argv=None) -> int:
     s.add_argument("--user")
     s.add_argument("--assigned-to")
     s.set_defaults(func=cmd_view)
-
-    s = sub.add_parser("mcp", help="serve the assistant as MCP tools over stdio (optional extra)")
-    s.add_argument("--role", default="support", choices=privacy.ROLES,
-                   help="viewer identity for every tool result (fixed for the server's lifetime)")
-    s.add_argument("--user")
-    s.add_argument("--assigned-to")
-    s.set_defaults(func=cmd_mcp)
 
     args = p.parse_args(argv)
     return args.func(args)
