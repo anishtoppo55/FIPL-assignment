@@ -13,8 +13,8 @@ Analyses ERP support tickets. For each ticket it decides whether AI should handl
 Requires Python 3.10 or newer and a Gemini API key (free at https://aistudio.google.com/). The application uses only the Python standard library; `pytest` is needed only for the tests.
 
 ```bash
-git clone https://github.com/anishtoppo55/FIPL-Winter-Assessment26-27.git
-cd FIPL-Winter-Assessment26-27
+git clone https:https://github.com/anishtoppo55/FIPL-assignment.git
+cd FIPL-assignment
 python3 -m venv .venv                     # Windows PowerShell: python -m venv .venv
 source .venv/bin/activate                 # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
