@@ -7,7 +7,7 @@ retrieval: "BM25 + exact error-code bonus, top 6 tickets + top 2 note chunks"   
 storage: [JSON index file (index/kb_index.json)]                   # e.g. ["LanceDB"] or ["JSON files"]
 extensions_built: [safety,better_testing]          # optional extras built, from: mcp, graphrag, smarter_retrieval, better_testing, safety, cost_speed
 avg_cost_usd_per_ticket: 0.001  # must equal the value in metrics.json
-p95_latency_seconds: 5.6      # 95% of tickets complete within this many seconds
+p95_latency_seconds: 8.4      # 95% of tickets complete within this many seconds
 ---
 
 
@@ -21,7 +21,7 @@ ticket classification, clarity assessment, evidence-backed solutions, secure
 developer routing, confidence scoring, and rule-based fallbacks. On the official
 practice dataset, it achieved **100% solvability accuracy, 75% clarity F1,
 100% routing F1 and citation hit rate**, with **8.4-second p95 latency**,
-**$0.001 average cost per ticket**, and **99 passing tests**.
+**$0.001 average cost per ticket**, and **100 passing tests**.
 
 ## 2. Architecture
 
